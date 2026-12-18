@@ -42,7 +42,7 @@ import play.api.libs.json.JsValue
 class EisHttpClientSpec extends PlaySpec with BeforeAndAfterEach with MockitoSugar {
 
   private val hmrcClient   = mock[HmrcClient]
-  val mockRequestBuilder   = mock[RequestBuilder]
+  val mockRequestBuilder: RequestBuilder = mock[RequestBuilder]
   private val appConfig    = mock[AppConfig]
   private val edgeOfSystem = mock[EdgeOfSystem]
   private val metrics      = mock[Metrics](RETURNS_DEEP_STUBS)
@@ -117,8 +117,8 @@ class EisHttpClientSpec extends PlaySpec with BeforeAndAfterEach with MockitoSug
       bodyCaptor.getValue mustBe Json.toJson(exampleModel)
 
       withClue("with these headers") {
-        val headerCaptor = ArgumentCaptor.forClass(classOf[(String, String)])
-        verify(mockRequestBuilder).setHeader(headerCaptor.capture())
+        val headerCaptor = ArgumentCaptor.forClass(classOf[Seq[?]])
+        verify(mockRequestBuilder).setHeader(headerCaptor.capture().asInstanceOf[(String, String)])
         headerCaptor.getValue.asInstanceOf[Seq[(String, String)]] must contain allOf (
           "Environment"   -> "space",
           "Accept"        -> "application/json",
@@ -169,8 +169,8 @@ class EisHttpClientSpec extends PlaySpec with BeforeAndAfterEach with MockitoSug
       verify(hmrcClient).get(eqTo(URL("http://some-host:8080/any/url")))(any())
       verify(mockRequestBuilder).transform(any())
 
-      val headerCaptor = ArgumentCaptor.forClass(classOf[(String, String)])
-      verify(mockRequestBuilder).setHeader(headerCaptor.capture())
+      val headerCaptor = ArgumentCaptor.forClass(classOf[Seq[?]])
+      verify(mockRequestBuilder).setHeader(headerCaptor.capture().asInstanceOf[(String, String)])
       withClue("with these headers") {
         headerCaptor.getValue.asInstanceOf[Seq[(String, String)]] must contain allOf (
           "Environment"   -> "space",

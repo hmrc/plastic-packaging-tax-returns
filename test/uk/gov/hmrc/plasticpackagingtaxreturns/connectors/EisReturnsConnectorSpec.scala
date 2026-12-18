@@ -16,10 +16,9 @@
 
 package uk.gov.hmrc.plasticpackagingtaxreturns.connectors
 
-import org.mockito.ArgumentMatchers.{any, endsWith, eq => eqTo, startsWith}
-import org.mockito.Mockito.never
+import org.mockito.ArgumentMatchers.{any, eq => eqTo}
 import org.scalatestplus.mockito.MockitoSugar.mock
-import org.mockito.Mockito.{atLeastOnce, reset, times, verify, when}
+import org.mockito.Mockito.{reset, times, verify, when}
 import org.mockito.ArgumentCaptor
 import org.scalatest.BeforeAndAfterEach
 import org.scalatestplus.play.PlaySpec

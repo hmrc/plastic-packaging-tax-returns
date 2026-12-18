@@ -25,7 +25,6 @@ import org.scalatest.wordspec.AnyWordSpec
 import org.slf4j.{Logger => Slf4jLogger}
 import play.api.Logger
 import play.api.http.Status.{BAD_REQUEST, INTERNAL_SERVER_ERROR, NOT_FOUND, OK}
-import play.api.http.{HeaderNames, MimeTypes}
 import play.api.libs.json.{JsString, Json}
 import play.api.test.Helpers.{await, defaultAwaitTimeout}
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse}
@@ -136,8 +135,6 @@ class ObligationsDataConnectorSpec extends AnyWordSpec with MockitoSugar with Be
       val fromDate = Some(LocalDate.of(2022, 12, 1))
       val toDate   = Some(LocalDate.of(2023, 1, 2))
       val status   = Some(ObligationStatus.OPEN)
-      val expectedParams: Seq[(String, String)] =
-        Seq(("from", "2022-12-01"), ("to", "2023-01-02"), ("status", ObligationStatus.OPEN.toString))
 
       when(httpResponse.status).thenReturn(OK)
       when(httpResponse.json).thenReturn(Json.toJson(ObligationDataResponse.empty))
@@ -150,8 +147,7 @@ class ObligationsDataConnectorSpec extends AnyWordSpec with MockitoSugar with Be
 
       verify(httpClient).get(eqTo(URL("http://some-host:8080/url")))(any())
       verify(mockRequestBuilder).transform(any())
-      val headerCaptor = ArgumentCaptor.forClass(classOf[(String, String)])
-      verify(mockRequestBuilder).setHeader(headerCaptor.capture())
+      verify(mockRequestBuilder).setHeader(any())
     }
 
     "log" when {
@@ -369,13 +365,5 @@ class ObligationsDataConnectorSpec extends AnyWordSpec with MockitoSugar with Be
     }
 
   }
-
-  private def createExpectedHeader: Seq[(String, String)] =
-    Seq(
-      "Environment"             -> "eis",
-      HeaderNames.ACCEPT        -> MimeTypes.JSON,
-      "CorrelationId"           -> "123",
-      HeaderNames.AUTHORIZATION -> "desBearerToken"
-    )
 
 }
