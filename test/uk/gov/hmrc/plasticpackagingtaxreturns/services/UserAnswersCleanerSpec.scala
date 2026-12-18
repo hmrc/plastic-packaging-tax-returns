@@ -19,7 +19,7 @@ package uk.gov.hmrc.plasticpackagingtaxreturns.services
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.verifyNoInteractions
 import org.scalatestplus.mockito.MockitoSugar
-import org.mockito.Mockito.{reset, times, verify, when}
+import org.mockito.Mockito.{reset, verify, when}
 import org.scalatest.BeforeAndAfterEach
 import org.scalatestplus.play.PlaySpec
 import play.api.libs.json.Json.obj
@@ -27,7 +27,6 @@ import play.api.libs.json.{JsObject, JsPath, Json}
 import play.api.test.Helpers.{await, defaultAwaitTimeout}
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.plasticpackagingtaxreturns.connectors.models.eis.subscriptionDisplay.SubscriptionDisplayResponse
-import uk.gov.hmrc.plasticpackagingtaxreturns.connectors.subscriptions.EisSubscriptionsConnector
 import uk.gov.hmrc.plasticpackagingtaxreturns.models.UserAnswers
 import uk.gov.hmrc.plasticpackagingtaxreturns.models.cache.gettables.returns.{
   ConvertedCreditWeightGettable,

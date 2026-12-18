@@ -25,10 +25,7 @@ import play.api.libs.json.{JsResultException, Json}
 import play.api.test.Helpers.await
 import uk.gov.hmrc.plasticpackagingtaxreturns.connectors.models.eis.subscriptionDisplay.SubscriptionDisplayResponse
 import uk.gov.hmrc.plasticpackagingtaxreturns.connectors.models.eis.subscriptionUpdate.SubscriptionUpdateSuccessfulResponse
-import uk.gov.hmrc.plasticpackagingtaxreturns.connectors.subscriptions.{
-  EisSubscriptionsConnector,
-  HipSubscriptionsConnector
-}
+import uk.gov.hmrc.plasticpackagingtaxreturns.connectors.subscriptions.HipSubscriptionsConnector
 import uk.gov.hmrc.plasticpackagingtaxreturns.controllers.base.it.{ConnectorISpec, Injector}
 import uk.gov.hmrc.plasticpackagingtaxreturns.controllers.models.SubscriptionTestData
 

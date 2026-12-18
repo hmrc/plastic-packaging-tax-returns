@@ -41,7 +41,6 @@ class UserAnswersServiceSpec extends PlaySpec with BeforeAndAfterEach {
   }
 
   "get with function parameter" should {
-    val block: UserAnswers => Future[Result] = _ => Future.successful(Ok("blah"))
     val spyBlock                             = spy(new BlockWrapper)
 
     "execute the block if userAnswer found" in {

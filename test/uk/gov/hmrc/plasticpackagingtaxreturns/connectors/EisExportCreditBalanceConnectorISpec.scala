@@ -93,11 +93,11 @@ class EisExportCreditBalanceConnectorISpec extends PlaySpec with BeforeAndAfterE
           .thenReturn(Future.successful(HttpResponse(200, Json.toJson(exportCreditBalanceDisplayResponse).toString())))
 
         await(sut.getBalance(pptReference, fromDate, toDate, internalId))
-        val headerCaptor = ArgumentCaptor.forClass(classOf[(String, String)])
+        val headerCaptor = ArgumentCaptor.forClass(classOf[Seq[?]])
         verify(httpClient).get(eqTo(URL("http://some-host:8080/balanceUrl")))(any())
 
         verify(mockRequestBuilder).transform(any())
-        verify(mockRequestBuilder).setHeader(headerCaptor.capture())
+        verify(mockRequestBuilder).setHeader(headerCaptor.capture().asInstanceOf[(String, String)])
 
         withClue("stop the timer")(verify(timerContent).stop())
 

@@ -113,8 +113,8 @@ class FinancialDataConnectorISpec extends PlaySpec with EnterpriseTestData with 
 
         verify(httpClient).get(eqTo(url"http://localhost/foo"))(any())
         verify(mockRequestBuilder).transform(any())
-        val captor = ArgumentCaptor.forClass(classOf[(String, String)])
-        verify(mockRequestBuilder).setHeader(captor.capture())
+        val captor = ArgumentCaptor.forClass(classOf[Seq[?]])
+        verify(mockRequestBuilder).setHeader(captor.capture().asInstanceOf[(String, String)])
 
         withClue("have a correlation id in the header") {
           val allHeaders    = captor.getAllValues.get(0).asInstanceOf[Seq[(String, String)]]
@@ -207,16 +207,6 @@ class FinancialDataConnectorISpec extends PlaySpec with EnterpriseTestData with 
       }
     }
   }
-
-  private def expectedParams =
-    Seq(
-      "dateFrom"                   -> DateFormat.isoFormat(fromDate),
-      "dateTo"                     -> DateFormat.isoFormat(toDate),
-      "onlyOpenItems"              -> "true",
-      "includeLocks"               -> "false",
-      "calculateAccruedInterest"   -> "true",
-      "customerPaymentInformation" -> "false"
-    )
 
   private def getAuditModel =
     GetPaymentStatement(internalId, pptReference, "Success", Some(financialDataResponse), None)
